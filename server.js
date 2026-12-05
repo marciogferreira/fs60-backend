@@ -24,7 +24,6 @@ app.get('/', async (request, response) => {
     //     }
     // }
     // UsuarioProprietarioModel.destroy(1)
-)
     
     return response.json(dados)
 })
