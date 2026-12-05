@@ -1,0 +1,136 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Scratch Pad
+meta:
+  id: wrk_scratchpad
+  created: 1789845351306
+  modified: 1789845351306
+  description: ""
+collection:
+  - name: Fs60
+    meta:
+      id: fld_ca023648407f41cd839816ab7974d556
+      created: 1796497851714
+      modified: 1796497866224
+      sortKey: -1796497851714
+      description: ""
+    children:
+      - name: UsuariosProprietarios
+        meta:
+          id: fld_65f5d8d0e2014517b459505a27cd44b6
+          created: 1796497915737
+          modified: 1796497915737
+          sortKey: -1796497915737
+          description: ""
+        children:
+          - url: http://localhost:3000/usuarios-proprietarios
+            name: Listar
+            meta:
+              id: req_f67fe77b78b64e4fb7364c348d89dd5a
+              created: 1796498000314
+              modified: 1796498501569
+              isPrivate: false
+              description: ""
+              sortKey: -1796498000314
+            method: GET
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/usuarios-proprietarios
+            name: Criar
+            meta:
+              id: req_8e38091320a2405880cc91943aa4ac9f
+              created: 1796498327522
+              modified: 1796499913170
+              isPrivate: false
+              description: ""
+              sortKey: -1796498327522
+            method: POST
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"nome": "Marcio Ferreira",
+                	"email": "marciogferreira@gmail.com",
+                	"senha": "123123",
+                	"tipo_usuario": 1,
+                	"status": true
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/usuarios-proprietarios/1
+            name: Atualizar
+            meta:
+              id: req_c34864e5239244efad2a3dd9eae6f532
+              created: 1796499371721
+              modified: 1796499401403
+              isPrivate: false
+              description: ""
+              sortKey: -1796498163918
+            method: PUT
+            body:
+              mimeType: application/json
+              text: |-
+                {
+                	"nome": "Marcio Gomes Ferreira",
+                	"email": "marciogferreira@gmail.com",
+                	"senha": "123123",
+                	"tipo_usuario": 1,
+                	"status": true
+                }
+            headers:
+              - name: Content-Type
+                value: application/json
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+          - url: http://localhost:3000/usuarios-proprietarios/1
+            name: Deletar
+            meta:
+              id: req_7dd15ff538604efebee2561726c933c3
+              created: 1796499421076
+              modified: 1796499471191
+              isPrivate: false
+              description: ""
+              sortKey: -1796498082116
+            method: DELETE
+            settings:
+              renderRequestBody: true
+              encodeUrl: true
+              followRedirects: global
+              cookies:
+                send: true
+                store: true
+              rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1789845376525
+    modified: 1789845376525
+environments:
+  name: Base Environment
+  meta:
+    id: env_99d30891da4bdcebc63947a8fc17f076de878684
+    created: 1789845376516
+    modified: 1789845376516
+    isPrivate: false
