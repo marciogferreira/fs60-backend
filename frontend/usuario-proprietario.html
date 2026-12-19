@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Gestão de Usuários</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-slate-100 min-h-screen">
+
+<div class="flex min-h-screen">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-slate-900 text-white hidden md:flex flex-col">
+
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="text-2xl font-bold">
+                <i class="fas fa-layer-group text-blue-400 mr-2"></i>
+                AdminPro
+            </h1>
+            <p class="text-slate-400 text-xs mt-1">Painel administrativo</p>
+        </div>
+
+        <nav class="p-4 space-y-2">
+
+            <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700">
+                <i class="fas fa-chart-line w-5"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="flex items-center gap-3 p-3 rounded-lg bg-blue-600">
+                <i class="fas fa-users w-5"></i>
+                Usuários
+            </a>
+
+            <a href="#" class="flex items-center gap-3 p-3 rounded-lg hover:bg-slate-700">
+                <i class="fas fa-cog w-5"></i>
+                Configurações
+            </a>
+
+        </nav>
+
+        <div class="mt-auto p-5 border-t border-slate-700">
+            <p class="text-sm text-slate-400">Sistema de Gestão</p>
+            <p class="text-xs text-slate-500">Versão 1.0.0</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="flex-1">
+
+        <!-- HEADER -->
+        <header class="bg-white shadow-sm px-8 py-5 flex justify-between items-center">
+
+            <div>
+                <h2 class="text-xl font-bold text-slate-800">Gestão de Usuários</h2>
+                <p class="text-sm text-slate-500">Dashboard / Cadastro</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="text-right">
+                    <p class="text-sm font-semibold text-slate-800">Administrador</p>
+                    <p class="text-xs text-slate-500">admin@empresa.com</p>
+                </div>
+
+                <div class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="p-8">
+
+            <!-- DASHBOARD CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="text-slate-500 text-sm">Total de usuários</p>
+                            <h3 class="text-3xl font-bold mt-2">1.250</h3>
+                        </div>
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-users text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="text-slate-500 text-sm">Usuários ativos</p>
+                            <h3 class="text-3xl font-bold mt-2">980</h3>
+                        </div>
+                        <div class="bg-green-100 text-green-600 w-12 h-12 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-check text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 shadow-sm">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="text-slate-500 text-sm">Usuários inativos</p>
+                            <h3 class="text-3xl font-bold mt-2">270</h3>
+                        </div>
+                        <div class="bg-orange-100 text-orange-600 w-12 h-12 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-user-clock text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FORMULÁRIO -->
+            <div class="bg-white rounded-xl shadow-sm">
+
+                <div class="p-6 border-b border-slate-200">
+                    <h3 class="text-lg font-bold text-slate-800">
+                        <i class="fas fa-user-plus text-blue-600 mr-2"></i>
+                        Cadastrar novo usuário
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">
+                        Preencha os campos abaixo para cadastrar um usuário.
+                    </p>
+                </div>
+
+                <form id="formUsuario" class="p-6">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                        <!-- NOME -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Nome completo *
+                            </label>
+                            <input
+                                type="text"
+                                name="nome"
+                                required
+                                maxlength="100"
+                                placeholder="Digite o nome completo"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                E-mail *
+                            </label>
+                            <input
+                                type="email"
+                                name="email"
+                                required
+                                maxlength="200"
+                                placeholder="usuario@email.com"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <!-- SENHA -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Senha *
+                            </label>
+                            <input
+                                type="password"
+                                name="senha"
+                                required
+                                minlength="6"
+                                placeholder="Digite uma senha"
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <!-- TIPO -->
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">
+                                Tipo de usuário *
+                            </label>
+
+                            <select
+                                name="tipo_usuario"
+                                required
+                                class="w-full border border-slate-300 rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500">
+
+                                <option value="">Selecione o tipo</option>
+                                <option value="1">Administrador</option>
+                                <option value="2">Gerente</option>
+                                <option value="3">Usuário</option>
+
+                            </select>
+                        </div>
+
+                        <!-- STATUS -->
+                        <div class="md:col-span-2">
+
+                            <label class="block text-sm font-semibold text-slate-700 mb-3">
+                                Status do usuário
+                            </label>
+
+                            <label class="flex items-center gap-3 cursor-pointer">
+
+                                <input
+                                    type="checkbox"
+                                    name="status"
+                                    id="status"
+                                    class="w-5 h-5 accent-blue-600">
+
+                                <span class="text-sm text-slate-600">
+                                    Usuário ativo
+                                </span>
+
+                            </label>
+
+                            <p class="text-xs text-slate-400 mt-2">
+                                Se não marcado, o usuário será cadastrado como inativo.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MENSAGEM -->
+                    <div id="mensagem" class="hidden mt-6 p-4 rounded-lg text-sm"></div>
+
+                    <!-- BOTÕES -->
+                    <div class="flex justify-end gap-3 mt-8 pt-6 border-t">
+
+                        <button
+                            type="reset"
+                            class="px-6 py-3 rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100">
+                            Limpar
+                        </button>
+
+                        <button
+                            type="submit"
+                            id="btnSalvar"
+                            class="px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">
+                            <i class="fas fa-save mr-2"></i>
+                            Salvar usuário
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+const form = document.getElementById("formUsuario");
+const mensagem = document.getElementById("mensagem");
+const btnSalvar = document.getElementById("btnSalvar");
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const dados = {
+        nome: form.nome.value.trim(),
+        email: form.email.value.trim(),
+        senha: form.senha.value,
+        tipo_usuario: Number(form.tipo_usuario.value),
+        status: form.status.checked
+    };
+
+    btnSalvar.disabled = true;
+    btnSalvar.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Salvando...';
+
+    try {
+
+        const response = await fetch("http://localhost:3000/body", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dados)
+        });
+
+        const resultado = await response.json();
+
+        if (!response.ok) {
+            throw new Error(resultado.message || "Erro ao cadastrar usuário.");
+        }
+
+        mensagem.className = "mt-6 p-4 rounded-lg text-sm bg-green-100 text-green-700";
+        mensagem.innerHTML = '<i class="fas fa-check-circle mr-2"></i> Usuário cadastrado com sucesso!';
+        mensagem.classList.remove("hidden");
+
+        form.reset();
+
+    } catch (error) {
+
+        mensagem.className = "mt-6 p-4 rounded-lg text-sm bg-red-100 text-red-700";
+        mensagem.textContent = "Erro: " + error.message;
+        mensagem.classList.remove("hidden");
+
+    } finally {
+
+        btnSalvar.disabled = false;
+        btnSalvar.innerHTML = '<i class="fas fa-save mr-2"></i> Salvar usuário';
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
