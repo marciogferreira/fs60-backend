@@ -3,6 +3,29 @@ import UsuarioProprietarioModel from './src/models/UsuarioProprietarioModel.js'
 const app = express()
 app.use(express.json())
 
+
+app.get('/teste', (request, response) => {
+    // query - http://localhost:3000/teste?nome=Max&sobrenome=Ferreira
+    const dados = request.query
+    const nome = dados.nome
+    // params
+    // body
+    return response.json(dados)
+})
+
+app.get('/parametros/:codigo', (request, response) => {
+    const codigo = request.params.codigo
+    return response.send(codigo)
+})
+
+app.post('/body', async (request, response) => {
+    const dados = request.body
+    // Conexao com Banco, Consulta, Gravacao dos Dados
+    const resposta = await UsuarioProprietarioModel.create(dados)
+    return response.json(resposta)
+})
+
+
 // http://localhost:3000/
 app.get('/', async (request, response) => {
     const dados = await UsuarioProprietarioModel.findAll()    
